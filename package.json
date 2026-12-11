@@ -1,35 +1,53 @@
 {
   "name": "hevy-mcp",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "MCP server for the Hevy workout tracking app",
   "type": "module",
   "main": "build/index.js",
   "bin": {
     "hevy-mcp": "build/index.js"
   },
+  "files": [
+    "build",
+    "README.md",
+    "assets"
+  ],
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch",
-    "start": "node build/index.js"
+    "start": "node build/index.js",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=20"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/samdiefenbacher/hevy-mcp.git"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "hevy",
+    "workout",
+    "fitness",
+    "claude"
+  ],
+  "author": "Sam Diefenbacher",
   "license": "ISC",
   "bugs": {
     "url": "https://github.com/samdiefenbacher/hevy-mcp/issues"
   },
   "homepage": "https://github.com/samdiefenbacher/hevy-mcp#readme",
-  "description": "",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.28.0",
     "zod": "^4.3.6"
   },
   "devDependencies": {
     "@types/node": "^25.5.0",
-    "typescript": "^6.0.2"
+    "typescript": "^6.0.2",
+    "vitest": "^3.2.7"
   }
 }
